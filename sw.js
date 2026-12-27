@@ -1,0 +1,5 @@
+const V="sjx-46ed2dbfbc",F=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "data/p1.js", "data/p2.js", "data/p3.js", "data/p4.js", "data/p5.js", "data/p6.js", "data/p7.js", "data/p8.js", "data/p9.js", "data/p10.js", "data/p11.js", "data/p12.js", "data/p13.js", "data/p14.js", "data/p15.js", "data/p16.js", "data/p17.js", "data/p18.js", "data/p19.js", "data/p20.js", "data/p21.js", "data/p22.js", "data/p23.js", "data/p24.js", "data/p25.js", "data/p26.js", "data/p27.js", "data/p28.js", "data/p29.js", "data/p30.js"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"no-cache"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
+e.respondWith(caches.open(V).then(c=>c.match(r.mode==="navigate"?"./":r,{ignoreSearch:true})).then(x=>x||fetch(r)))});
